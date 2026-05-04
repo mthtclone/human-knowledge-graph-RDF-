@@ -1,0 +1,86 @@
+@prefix ex: <http://example.org/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:Human rdf:type ex:Species ;
+    ex:scientificName "Homo sapiens" ;
+    ex:meaning "thinking man; wise man" ;
+    ex:isCharacterizedBy ex:Bipedality, ex:Hairlessness, ex:LargeBrain ;
+    ex:hasCapability ex:TechnologyUse, ex:CultureCreation, ex:LanguageUse ;
+    ex:isSocialBeing "true"^^xsd:boolean ;
+    ex:hasSocialStructure ex:Family, ex:KinshipNetwork, ex:PoliticalState ;
+    ex:hasMotivation ex:Curiosity, ex:EnvironmentalUnderstanding .
+
+ex:Species rdfs:subClassOf ex:Primate .
+ex:Primate rdfs:subClassOf ex:Mammal .
+
+ex:Family rdf:type ex:SocialStructure .
+ex:KinshipNetwork rdf:type ex:SocialStructure .
+ex:PoliticalState rdf:type ex:SocialStructure .
+
+ex:Curiosity ex:leadsTo ex:Science, ex:Philosophy, ex:Religion, ex:Mythology .
+ex:EnvironmentalUnderstanding ex:leadsTo ex:Science .
+
+ex:TechnologyUse rdf:type ex:Capability .
+ex:CultureCreation rdf:type ex:Capability .
+ex:LanguageUse rdf:type ex:Capability .
+
+ex:Science rdf:type ex:FieldOfKnowledge .
+ex:Philosophy rdf:type ex:FieldOfKnowledge .
+ex:Religion rdf:type ex:FieldOfKnowledge .
+ex:Mythology rdf:type ex:FieldOfKnowledge .
+
+ex:Human ex:hasBrainRegion ex:PrefrontalCortex ;
+    ex:hasCognitiveAbility ex:EpisodicMemory, ex:FacialExpressionControl, ex:SelfAwareness, ex:TheoryOfMind ;
+    ex:hasMentalCapability ex:Introspection, ex:PrivateThought, ex:Imagination, ex:Volition, ex:ExistentialReflection ;
+    ex:enables ex:TechnologicalAdvancement ;
+    ex:transmitsKnowledgeThrough ex:Reasoning, ex:IntergenerationalLearning .
+
+ex:PrefrontalCortex rdf:type ex:BrainRegion ;
+    ex:associatedWith ex:HigherCognition .
+
+ex:HigherCognition rdf:type ex:CognitiveFunction .
+
+ex:EpisodicMemory rdf:type ex:CognitiveAbility .
+ex:FacialExpressionControl rdf:type ex:CognitiveAbility .
+ex:SelfAwareness rdf:type ex:CognitiveAbility .
+ex:TheoryOfMind rdf:type ex:CognitiveAbility .
+
+ex:Introspection rdf:type ex:MentalProcess .
+ex:PrivateThought rdf:type ex:MentalProcess .
+ex:Imagination rdf:type ex:MentalProcess .
+ex:Volition rdf:type ex:MentalProcess .
+ex:ExistentialReflection rdf:type ex:MentalProcess .
+
+ex:TechnologicalAdvancement rdf:type ex:Outcome .
+
+ex:Reasoning rdf:type ex:KnowledgeProcess .
+ex:IntergenerationalLearning rdf:type ex:KnowledgeProcess .
+
+ex:Human ex:hasDiet ex:Omnivorous ;
+    ex:canConsume ex:PlantMaterial, ex:AnimalMaterial ;
+    ex:uses ex:Fire ;
+    ex:usesFireFor ex:Cooking ;
+    ex:hasSurvivalLimitWithoutFood "8"^^xsd:integer ;
+    ex:hasSurvivalLimitWithoutWater "4"^^xsd:integer ;
+    ex:isDiurnal "true"^^xsd:boolean ;
+    ex:averageSleepHours "8"^^xsd:integer ;
+    ex:reproductionRisk ex:HighRisk ;
+    ex:providesCareTo ex:Offspring .
+
+ex:Fire rdf:type ex:Tool .
+ex:Cooking rdf:type ex:Process .
+
+ex:PlantMaterial rdf:type ex:FoodSource .
+ex:AnimalMaterial rdf:type ex:FoodSource .
+
+ex:Omnivorous rdf:type ex:DietType .
+
+ex:Offspring ex:hasTrait ex:HelplessAtBirth .
+
+ex:Mother rdf:type ex:Parent .
+ex:Father rdf:type ex:Parent .
+
+ex:Mother ex:providesCareTo ex:Offspring .
+ex:Father ex:providesCareTo ex:Offspring .
