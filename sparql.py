@@ -9,6 +9,9 @@ def run_query(q: str):
         print(*row)
 
 query_abilities = """
+SELECT ?p ?o WHERE {
+  ex:Human ?p ?o .
+}
 """
 
 print("Human")

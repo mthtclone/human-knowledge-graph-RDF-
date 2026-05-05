@@ -84,3 +84,65 @@ ex:Father rdf:type ex:Parent .
 
 ex:Mother ex:providesCareTo ex:Offspring .
 ex:Father ex:providesCareTo ex:Offspring .
+
+ex:Human ex:evolvedFrom ex:Hominin ; 
+    ex:originLocation ex:Africa ;
+    ex:commonlyRefersTo ex:HomoSapiens .
+
+ex:Hominin rdf:type ex:Species .
+ex:Homo rdf:type ex:Genus .
+
+ex:HomoSapiens rdfs:subClassOf ex:Homo .
+ex:Homo rdfs:subClassOf ex:Hominin .
+
+ex:Africa rdf:type ex:Place .
+
+ex:HomoSapiens ex:emergenceTime "300000"^^xsd:integer ;
+    ex:migratedFrom ex:Africa ;
+    ex:replacedPopulation ex:ArchaicHumans .
+
+ex:ArchaicHumans rdf:type ex:PopulationGroup .
+
+ex:EarlyHumans rdf:type ex:Human ;
+    ex:hasLifestyle ex:HunterGatherer .
+
+ex:HunterGatherer rdf:type ex:Lifestyle .
+
+ex:Agriculture rdf:type ex:Practice .
+ex:AnimalDomestication rdf:type ex:Practice .
+
+ex:Agriculture ex:ledTo ex:PermanentSettlement .
+ex:AnimalDomestication ex:ledTo ex:PermanentSettlement .
+
+ex:PermanentSettlement rdf:type ex:SocialDevelopment ;
+    ex:occurredIn ex:FertileCrescent .
+
+ex:FertileCrescent rdf:type ex:Place .
+
+ex:FoodSurplus ex:enables ex:LargePopulation, ex:DensePopulation .
+
+ex:LargePopulation rdf:type ex:PopulationState .
+ex:DensePopulation rdf:type ex:PopulationState .
+
+ex:LargePopulation ex:leadsTo ex:Governance .
+ex:DensePopulation ex:leadsTo ex:Governance .
+
+ex:Governance rdf:type ex:SocialStructure .
+
+ex:LargePopulation ex:leadsTo ex:Writing .
+ex:DensePopulation ex:leadsTo ex:Writing .
+
+ex:Writing rdf:type ex:Technology .
+
+ex:Civilization rdf:type ex:SocialEntity ;
+    ex:undergoes ex:Rise, ex:Fall .
+
+ex:Rise rdf:type ex:Process .
+ex:Fall rdf:type ex:Process .
+
+ex:HumanPopulation2026 rdf:type ex:Population ;
+    ex:populationCount "8300000000"^^xsd:integer ;
+    ex:year "2026"^^xsd:gYear ;
+    ex:occupies ex:WorldRegions .
+
+ex:Human ex:hasPopulation ex:HumanPopulation2026 .
